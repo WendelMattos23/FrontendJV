@@ -1,0 +1,349 @@
+:root {
+  --bg-main: #020710;
+  --bg-card-top: rgba(30, 38, 55, 0.72);
+  --bg-card-bottom: rgba(6, 12, 22, 0.9);
+
+  --bg-field-1: rgba(62, 67, 81, 0.95);
+  --bg-field-2: rgba(52, 58, 74, 0.95);
+
+  --border-red: #ff2b2b;
+  --border-soft: rgba(255, 255, 255, 0.12);
+
+  --text-main: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.72);
+  --text-muted: rgba(255, 255, 255, 0.55);
+
+  --blue-main: #54cfff;
+  --blue-btn-top: #2f7df5;
+  --blue-btn-bottom: #0e56c9;
+
+  --red-btn-top: #e84a4a;
+  --red-btn-bottom: #b92020;
+
+  --gray-btn-top: rgba(66, 72, 88, 0.95);
+  --gray-btn-bottom: rgba(42, 48, 62, 0.95);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.motoristas-container {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at center, rgba(45, 65, 95, 0.35) 0%, rgba(4, 10, 20, 0.96) 45%, var(--bg-main) 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.motoristas-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.motoristas-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 18px;
+}
+
+.motoristas-header h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.motoristas-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 420px);
+  gap: 24px;
+  align-items: start;
+}
+
+.motoristas-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.motorista-item {
+  min-height: 92px;
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(7, 12, 21, 0.95), rgba(9, 15, 27, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.03),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.motorista-item:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.03),
+    0 10px 24px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(84, 207, 255, 0.12);
+}
+
+.motorista-item.ativo {
+  border-color: rgba(84, 207, 255, 0.35);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.03),
+    0 10px 24px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(84, 207, 255, 0.18);
+}
+
+.motorista-item strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.motorista-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.motorista-meta span {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.pacotes-badge {
+  min-width: 78px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--blue-btn-top) 0%, var(--blue-btn-bottom) 100%);
+  color: var(--text-main) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  box-shadow:
+    0 0 14px rgba(33, 120, 255, 0.25),
+    inset 0 0 8px rgba(255, 255, 255, 0.08);
+}
+
+.motoristas-side {
+  width: 100%;
+}
+
+.motoristas-card {
+  position: sticky;
+  top: 24px;
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--bg-card-top) 0%, var(--bg-card-bottom) 100%);
+  border: 2px solid var(--border-red);
+  box-shadow:
+    0 0 12px rgba(255, 0, 0, 0.8),
+    0 0 30px rgba(255, 0, 0, 0.2),
+    inset 0 0 25px rgba(255, 255, 255, 0.04);
+}
+
+.motoristas-card h2 {
+  margin: 0 0 18px;
+  font-size: 1.7rem;
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.motoristas-card p {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.motoristas-card strong {
+  color: var(--text-main);
+}
+
+.pacotes-total {
+  color: var(--blue-main);
+  font-weight: 800;
+  text-shadow:
+    0 0 10px rgba(84, 207, 255, 0.55),
+    0 0 20px rgba(84, 207, 255, 0.2);
+}
+
+.btn-neon {
+  width: 100%;
+  height: 60px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--blue-btn-top) 0%, var(--blue-btn-bottom) 100%);
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    0 0 18px rgba(33, 120, 255, 0.4),
+    inset 0 0 10px rgba(255, 255, 255, 0.12);
+  transition: 0.2s ease;
+}
+
+.btn-neon:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn-neon:active {
+  transform: scale(0.985);
+}
+
+.sem-selecao {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sem-selecao h2 {
+  margin: 0 0 10px;
+}
+
+.sem-selecao p {
+  color: var(--text-muted);
+}
+
+.vazio {
+  color: var(--text-muted);
+  grid-column: 1 / -1;
+  padding: 18px 4px;
+}
+
+/* Modal / CAF no mesmo padrão */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 7, 16, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-futurista {
+  width: 94%;
+  max-width: 960px;
+  padding: 26px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--bg-card-top) 0%, rgba(0, 0, 0, 0.94) 100%);
+  border: 2px solid var(--border-red);
+  box-shadow:
+    0 0 20px rgba(255, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+}
+
+.modal-header h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.modal-header p {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.tabela-caf {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+}
+
+.tabela-caf th,
+.tabela-caf td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.tabela-caf th {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-main);
+  font-weight: 700;
+}
+
+.tabela-caf td {
+  color: var(--text-main);
+}
+
+.tabela-caf tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.modal-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.btn-print {
+  background: linear-gradient(180deg, var(--blue-btn-top) 0%, var(--blue-btn-bottom) 100%);
+  color: var(--text-main);
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  padding: 10px 18px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(33, 120, 255, 0.25);
+}
+
+.btn-close {
+  background: linear-gradient(180deg, var(--gray-btn-top) 0%, var(--gray-btn-bottom) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  border-radius: 12px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+@media (max-width: 980px) {
+  .motoristas-header h1 {
+    font-size: 2.4rem;
+  }
+
+  .motoristas-content {
+    grid-template-columns: 1fr;
+  }
+
+  .motoristas-card {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .motoristas-container {
+    padding: 18px;
+  }
+
+  .motoristas-lista {
+    grid-template-columns: 1fr;
+  }
+}

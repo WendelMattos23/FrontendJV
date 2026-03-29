@@ -1,0 +1,247 @@
+/* ==============================
+   BASE DO SISTEMA / LAYOUT
+   ============================== */
+   :root {
+    --bg-dark: #0d1117;
+    --bg-panel: #11161c;
+    --accent: #61dafb;
+    --accent-dark: #00a8d6;
+    --soft-border: #1f2937;
+    --text-light: #e5e7eb;
+    --text-muted: #94a3b8;
+    --success: #10b981;
+    --danger: #ef4444;
+    --radius: 14px;
+  
+    /* EFEITO VIDRO */
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+  }
+  
+  body {
+    margin: 0;
+    background: var(--bg-dark);
+    font-family: "Inter", sans-serif;
+    color: var(--text-light);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* ==============================
+     LAYOUT PRINCIPAL
+     ============================== */
+  .app-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    background: var(--bg-dark);
+    overflow: hidden;
+  }
+  
+  /* ==============================
+     MENU LATERAL
+     ============================== */
+  .sidebar {
+    width: 260px;
+    height: 100%;
+    background: var(--bg-panel);
+  
+    border-right: 1px solid var(--soft-border);
+    padding: 25px 20px;
+  
+    display: flex;
+    flex-direction: column;
+  
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+    animation: slideInLeft 0.4s ease;
+  }
+  
+  .sidebar h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px rgba(97, 218, 251, 0.6);
+  }
+  
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .sidebar li {
+    padding: 12px 16px;
+    font-size: 17px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: 0.25s ease;
+    color: var(--text-light);
+    border: 1px solid transparent;
+  }
+  
+  .sidebar li:hover {
+    background: var(--glass);
+    border-color: var(--glass-border);
+    transform: translateX(4px);
+  }
+  
+  .sidebar li.active {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  
+  /* ==============================
+     ÁREA DO CONTEÚDO
+     ============================== */
+  .main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    animation: fadeIn 0.5s ease;
+  }
+  
+  /* ==============================
+     COMPONENTES GERAIS
+     ============================== */
+  
+  .page-title {
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(97, 218, 251, 0.4);
+  }
+  
+  /* Painéis com efeito vidro */
+  .panel {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+  }
+  
+  /* INPUTS */
+  .input-modern {
+    width: 100%;
+    padding: 14px 16px;
+    background: #0f141a;
+    border: 2px solid var(--soft-border);
+    border-radius: var(--radius);
+    color: var(--text-light);
+    font-size: 17px;
+    outline: none;
+    transition: 0.2s ease;
+  }
+  
+  .input-modern:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(97, 218, 251, 0.5);
+  }
+  
+  /* BOTÕES */
+  .btn {
+    padding: 12px 22px;
+    border-radius: var(--radius);
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: 600;
+  }
+  
+  .btn:hover {
+    background: var(--accent);
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px var(--accent);
+  }
+  
+  /* BOTÕES SECUNDÁRIOS */
+  .btn-secondary {
+    border-color: var(--text-muted);
+    color: var(--text-muted);
+  }
+  
+  .btn-secondary:hover {
+    color: #000;
+    background: var(--text-muted);
+    transform: translateY(-2px);
+  }
+  
+  /* LISTA DE ITENS */
+  .list-container {
+    margin-top: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+  
+  .list-item {
+    background: #11161c;
+    border: 1px solid var(--soft-border);
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    transition: 0.25s;
+  }
+  
+  .list-item:hover {
+    background: #1a212b;
+    transform: translateX(4px);
+  }
+  
+  /* ÍCONE LIXEIRA */
+  .item-delete {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  
+  .item-delete:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 6px var(--danger));
+  }
+  
+  /* ==============================
+     ANIMAÇÕES
+     ============================== */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
